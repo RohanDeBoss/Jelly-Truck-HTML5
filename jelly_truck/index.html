@@ -1,104 +1,16 @@
 <!DOCTYPE html>
 <html>
-<head><meta name='robots' content='noindex'><link rel='canonical' href='https://www.coolmathgames.com/0-jelly-truck' /><script>(function(){var f;try{f=window.self!==window.top}catch(e){f=true}if(f)return;var u=navigator.userAgent;if((/iPhone|iPod|iPad|Macintosh/.test(u)&&/AppleWebKit/.test(u)&&!/Safari\//.test(u))||(/Android/.test(u)&&/\bwv\b/.test(u)))return;if(!/\/play\/?$/.test(location.pathname))return;var c=document.querySelector("link[rel='canonical']");location.replace(((c&&c.href)||location.pathname.replace(/\/play\/?$/,"")||"/")+location.search);})();</script><script type="text/javascript">
-            // Google Tag Manager Start
-            //GA event helper functions
-            function getCookie(key) {
-              var keyValue = document.cookie.match("(^|;) ?" + key + "=([^;]*)(;|$)");
-              return keyValue ? keyValue[2] : null;
-            }
-            function setCookie2(key, value, exptime, domain) {
-              //document.cookie = key + "=" + value + ";";
-              var d = new Date();
-              d.setTime(d.getTime() + exptime);
-              var expires = "expires=" + d.toUTCString();
-              document.cookie = key + "=" + value + "; " + expires + "; path=/; domain=" +domain;
-            }
-            var cmg_ga4_gdpr_country = getCookie("GDPR");
-            var cmg_ga4_gdpr_allowed = false;
-						var gdpr_choices = getCookie("cmg_gdpr_uac") != null ? JSON.parse(getCookie("cmg_gdpr_uac")) : "";
-						var cmg_gdpr_uac = typeof gdpr_choices.ga != "undefined" ? gdpr_choices.ga : 0;
-            var cmg_clever_ga4_id = "G-FZ6TFBNLFB";
-            var cmg_sx_cookie = getCookie("cmg_sx") || "";
-            var cmg_is_clever_session = cmg_sx_cookie.indexOf("clv-") === 0;
-            if(cmg_ga4_gdpr_country != null && gdpr_choices && cmg_gdpr_uac) {
-              cmg_ga4_gdpr_allowed = true;
-            } else if(cmg_ga4_gdpr_country != null && gdpr_choices == "") {
-              jQuery(document).ready(function () {
-                if(typeof __tcfapi == "function") {
-                  cmg_ga4_gdpr_listener();
-                } else {
-                  setTimeout(function(){
-                    if(typeof __tcfapi == "function") {
-                      cmg_ga4_gdpr_listener();
-                    }
-                  }, 2000);
-                }
-              });
-            }
-            function cmg_ga4_gdpr_listener() {
-              __tcfapi("addEventListener", 2, function(tcdata, success) {
-								if(success) {
-                  //check if we have consent for "Measure content performance" 
-     							if (tcdata.eventStatus === "useractioncomplete") {
-                    // User action completed, handle GA cookie accordingly
-                    var gdpr_choices = {"ga":0, "lpg":0, "vwo":3, "xp":0, "uac":1};
-										//GA4: Measure content performance          
-						        if(tcdata.publisher.legitimateInterests[8]) {
-						          gdpr_choices.ga = 1;
-											cmg_ga4_gdpr_allowed = true;               
-						        }
-						        //VWO: Develop and improve services
-						        if(tcdata.publisher.legitimateInterests[10]) {
-						          gdpr_choices.vwo = 1;
-						        }
-						        //lpg & upg: Use limited data to select content
-						        if(tcdata.publisher.legitimateInterests[11] ) {
-						          gdpr_choices.lpg = 1;
-						        }
-						        //XP: Store and or access information on a device
-						        if(tcdata.publisher.legitimateInterests[1] || tcdata.publisher.consents[1]) {
-						          gdpr_choices.xp = 1;
-						        }										
-										setCookie("cmg_gdpr_uac", JSON.stringify(gdpr_choices), 31556926 * 1000);
-                  }
-                }
-              });
-            }
-          function cmg_ga4_init_ga() {
-						if(cmg_ga4_gdpr_country == null || (cmg_ga4_gdpr_country != null && cmg_ga4_gdpr_allowed) ) {
-              if (cmg_is_clever_session && cmg_clever_ga4_id) {
-                window.dataLayer = window.dataLayer || [];
-                window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
-                window.gtag("js", new Date());
-                window.gtag("config", cmg_clever_ga4_id, { send_page_view: false });
-                var s = document.createElement("script");
-                s.async = true;
-                s.src = "https://www.googletagmanager.com/gtag/js?id=" + cmg_clever_ga4_id;
-                document.head.appendChild(s);
-              } else {
-                (function(w,d,s,l,i){
-                  w[l]=w[l]||[];w[l].push({"gtm.start":
-                  new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],
-                  j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src=
-                  "https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);
-                })(window,document,"script","dataLayer","GTM-WKRSNN8");
-              }
-            }
-          }
-          cmg_ga4_init_ga();
-        // Google Tag Manager End
-          </script>
+<head><meta name='robots' content='noindex'>
 	<meta charset="UTF-8" />
 	<title>JellyTruck</title>
 
 	<link rel="stylesheet" type="text/css" href="fonts/fonts.css" />
 	<link rel="stylesheet" type="text/css" href="css/main.css" />
-	<link rel="icon" href="assets/launcher.png" type="image/png" />
+	
 	<link rel="manifest" href="manifest.json" />
 
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
-	<script type="text/javascript" src="/sites/default/files/cmg-ads.js?v10192026"></script>
+	
+	
 
 	<script>
 		let wasMuted = false;
@@ -122,17 +34,8 @@
 			} catch (e) {}
 		});
 		
-		function cmgAdBreakCall() {
-			try {
-				let _cmgAdBreak = parent.cmgAdBreak ?? cmgAdBreak;
-				if (_cmgAdBreak) {
-					_cmgAdBreak();
-				} else {
-					console.warn('cmgAdBreak not foud!');
-				}
-			} catch (e) {}
-		}
-	</script>
+		function cmgAdBreakCall() {}
+</script>
 	
 	<!-- Required Libraries and frameworks Starts -->
 	<script type="text/javascript" src="js/lib/phaser.min.js"></script>
@@ -199,7 +102,6 @@
           </script>
         
           <script type="text/javascript">
-          var cmg_ramp_id = 71134;
           function setUserAgent(window, userAgent) {
            // Works on Firefox, Chrome, Opera and IE9+
             if (navigator.__defineGetter__) {
@@ -307,174 +209,6 @@
             debugOut("You are using: " + sBrowser);
             return sBrowser;
           }
-
-          function trackEvent(category, action, label, value) {
-            if(typeof value === "undefined" || value === null) { value = 0; }
-            if(typeof __gaTracker !== "undefined") {
-              __gaTracker("send", {hitType: "event", eventCategory: category, eventAction: action, eventLabel: label, eventValue: value});
-            }
-          }
-					function ga4LoadDataLayer() {
-            if (cmg_is_clever_session && cmg_clever_ga4_id) {
-              window.dataLayer = window.dataLayer || [];
-              window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
-              window.gtag("js", new Date());
-              window.gtag("config", cmg_clever_ga4_id, { send_page_view: false });
-              var gtagScripts = document.getElementsByTagName("script");
-              var gtagAlreadyLoaded = false;
-              for (var gi = 0; gi < gtagScripts.length; gi++) {
-                if (gtagScripts[gi].src && gtagScripts[gi].src.indexOf("gtag/js?id=" + cmg_clever_ga4_id) >= 0) {
-                  gtagAlreadyLoaded = true;
-                  break;
-                }
-              }
-              if (!gtagAlreadyLoaded) {
-                var s = document.createElement("script");
-                s.async = true;
-                s.src = "https://www.googletagmanager.com/gtag/js?id=" + cmg_clever_ga4_id;
-                document.head.appendChild(s);
-              }
-              return;
-            }
-						(function(w,d,s,l,i){
-              w[l]=w[l]||[];w[l].push({"gtm.start":
-              new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src=
-              "https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,"script","dataLayer","GTM-WKRSNN8");
-					}
-					function ga4ObjInit(event) {
-							ga4Obj = {};
-              var ckeEn = navigator.cookieEnabled;
-              //Required
-              var event = (typeof event === "undefined" || event === null || event === "") ? "page_load" : event;
-              var userType = (!ckeEn || getCookie("cmg_l") == null) ? "AnonymousUser" : "FreeUser";
-              if (ckeEn && getCookie("cmg_sx") != null) {
-                userType = "PremiumUser";
-              }
-              var timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-              var adBlock = (typeof ad_blocker_detected !== "undefined") ? ad_blocker_detected : false;
-              if (typeof gamePage != "undefined" && gamePage && typeof hide_preroll_ads != "undefined" && !hide_preroll_ads && (document.getElementById("randomAdBlockDiv") == null || typeof google == "undefined" || typeof cmgpbjs == "undefined")) {
-                adBlock = true;
-              }
-
-              //DeviceType
-              var deviceType = "Desktop"; //Default
-              var ua = navigator.userAgent;
-              if (/Android|webOS|iPhone|BlackBerry|IEMobile|Opera Mini/i.test(ua)) {
-                deviceType = "Mobile";
-              }
-              if (/Android/.test(ua) && /Chrome\/[.0-9]* Mobile/.test(ua)) { //Phone pattern: "Android" + "Chrome/[.0-9]* Mobile"
-                deviceType = "Mobile";
-              } else if (/Android/.test(ua) && /Chrome\/[.0-9]* (?!Mobile)/.test(ua)) { //Tablet pattern: "Android" + "Chrome/[.0-9]* (?!Mobile)"
-                deviceType = "Tablet";
-              } else if (/iPad/.test(ua) && /Mobile\/[0-9A-Z]* Safari\/[.0-9]*/.test(ua)) {
-                deviceType = "Tablet";
-              } else if (/iPhone|iPod/.test(ua) && /Mobile\/[0-9A-Z]* Safari\/[.0-9]*/.test(ua)) {
-                deviceType = "Mobile";
-              }
-
-              //dataLayer obj with required params
-              var ga4Obj = {
-                "event": event,
-                "user_type": userType,
-                "device_type": deviceType,
-                "timezone": timeZone,
-                "ad_blocker_detected": adBlock
-              };
-
-              //Optional - dataLayer params
-              if (typeof gameType != "undefined" && gameType != null) {
-                gameType = gameType.replace("game_", "");
-                ga4Obj.game_type = gameType;
-              } else if (typeof quizPage != "undefined" && quizPage != null && typeof quizTitle != "undefined") {
-                ga4Obj.game_type = "trivia";
-                if (typeof result_page != "undefined" && result_page == "true" && event == "page_load") {
-                  ga4Obj.game_type = "trivia_result";
-                }
-                ga4Obj.game_name = quizTitle;
-              }
-              if (typeof gameId != "undefined" && gameId != null && typeof window.getGameName == "function") {
-                ga4Obj.game_name = formatGameName(window.getGameName());
-              }
-              const options = {
-                month: "short",
-                day: "numeric",
-                year: "numeric"
-              };
-
-              var cmgL = ckeEn && getCookie("cmg_l") != null ? getCookie("cmg_l") : "";
-              if (cmgL != "") {
-                ga4Obj.coolmath_user_id = cmgL;
-              }
-
-              return ga4Obj;
-            }
-            function ga4_trackEvent(event, pArr, vArr) {
-							if (typeof dataLayer === "undefined" || typeof dataLayer.push !== "function") {
-								ga4LoadDataLayer();
-							}
-              ga4Obj = ga4ObjInit(event);
-              if (typeof pArr != "undefined" && typeof vArr != "undefined") {
-                var aLen = pArr.length;
-                for (var i = 0; i < aLen; i++) {
-                  ga4Obj[pArr[i]] = vArr[i];
-                }
-              }
-              debugOut("CMGga4: track :" + event + " " + JSON.stringify(ga4Obj) + " " + new Date());
-              if (cmg_is_clever_session && cmg_clever_ga4_id && typeof window.gtag === "function") {
-                var eventName = ga4Obj.event;
-                var eventParams = Object.assign({}, ga4Obj);
-                delete eventParams.event;
-                window.gtag("event", eventName, eventParams);
-                debugOut("CMGga4: track :" + event + " gtag(event) sent for Clever session " + new Date());
-              } else if (typeof dataLayer !== "undefined" && typeof dataLayer.push === "function") {
-                var ga4Response = dataLayer.push(ga4Obj);
-                debugOut("CMGga4: track :" + event + " dataLayer.push response = " + JSON.stringify(ga4Response) + " " + new Date());
-              } else {
-                debugOut("CMGga4: dataLayer does not exist : " + new Date());
-              }
-            }
-
-          //Category: GamePlayPage, Action: DesktopiFrame / DesktopToplevel / DesktopImmersive / MobileToplevel / MobileImmersive, Label: Game title
-          var pCategory = "GamePlayPageRedirect";
-          var pAction = "Mobile "+ getBrowserNameVer();
-          var pLabel = location.pathname;
-          if(pLabel.startsWith("/")) {
-            pLabel = pLabel.substr(1);
-          }
-
-          debugOut("cmgplaypage: debug redirect check - pCategory="+pCategory +", pAction="+pAction + " " +new Date());
-          if(window.top == window.self && document.referrer == "" ) {
-            ga4LoadDataLayer();
-            //GA Trackevent and then Redirect the user to game landing page
-
-            //End of GA loading
-            //Direct-access redirect is handled by the play guard in <head>.
-            var isValidDevice = true;
-            var browserInfo = navigator.userAgent;
-            if((browserInfo.includes === "iPhone" && browserInfo.includes === "mobile") && (browserInfo.includes === "Chrome" || browserInfo.includes ==="Safari")){
-              isValidDevice = false;
-            }
-            if(isValidDevice){
-              trackEvent("gamePlayPage", "userVisit", location.pathname);
-              ga4_trackEvent("gamePlayPage", ["action","path"],["userVisit",location.pathname]);
-            }
-          }
-          //GA4 AEG
-					setInterval(function() {
-            if(!document.hidden) {
-              if(typeof window.parent.postMessage == "function") {
-                debugOut(new Date()+ " cmgGameHeartbeat: Active tab. parent postMsg");
-                window.parent.postMessage({"cmgGameHeartbeat" : document.hasFocus()}, "*");
-              } else if(typeof window.top.postMessage == "function" && window.top != window.self) {
-                debugOut(new Date()+ " cmgGameHeartbeat: Active tab. top postMsg");
-                window.top.postMessage({"cmgGameHeartbeat" : document.hasFocus()}, "*");
-              }
-            } else {
-              debugOut(new Date()+ " cmgGameHeartbeat: Inactive tab. No event");
-            }
-          }, 60000);
           </script>
         </head>
 <body>
