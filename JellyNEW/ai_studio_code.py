@@ -1,10 +1,11 @@
 import base64, json, pathlib, urllib.parse
 
-har_file = next(pathlib.Path(".").glob("*.har"))
+script_dir = pathlib.Path(__file__).resolve().parent
+har_file = next(script_dir.glob("*.har"))
 data = json.loads(har_file.read_text(encoding="utf-8"))
 
 prefix = "/sites/default/files/public_games/53996/"
-out = pathlib.Path("jelly_truck")
+out = script_dir / "jelly_truck"
 
 saved = 0
 for entry in data["log"]["entries"]:
@@ -28,6 +29,11 @@ for entry in data["log"]["entries"]:
     if content.get("encoding") == "base64":
         dest.write_bytes(base64.b64decode(text))
     else:
+        if dest.name == "index.html":
+            text = text.replace(
+                "<base href='//www.coolmathgames.com/sites/default/files/public_games/53996/' />",
+                ""
+            )
         dest.write_text(text, encoding="utf-8")
     saved += 1
 
