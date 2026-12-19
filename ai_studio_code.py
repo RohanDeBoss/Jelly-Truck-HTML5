@@ -6,6 +6,17 @@ data = json.loads(har_file.read_text(encoding="utf-8"))
 
 prefix = "/sites/default/files/public_games/53996/"
 out = script_dir / "jelly_truck"
+standalone = next(
+    (candidate for candidate in (script_dir.parent / "jelly_truck", out)
+     if (candidate / "index.html").is_file()),
+    None
+)
+if standalone is None:
+    raise FileNotFoundError("Could not find the standalone jelly_truck/index.html")
+shell_files = {
+    name: (standalone / name).read_bytes()
+    for name in ("index.html", "fonts/fonts.css")
+}
 
 saved = 0
 for entry in data["log"]["entries"]:
@@ -16,7 +27,7 @@ for entry in data["log"]["entries"]:
         continue
 
     if path == "/0-jelly-truck/play":
-        dest = out / "index.html"
+        continue
     elif prefix in path:
         rel = urllib.parse.unquote(path.split(prefix, 1)[1]).lstrip("/")
         if not rel or rel.endswith("/"):
@@ -29,12 +40,13 @@ for entry in data["log"]["entries"]:
     if content.get("encoding") == "base64":
         dest.write_bytes(base64.b64decode(text))
     else:
-        if dest.name == "index.html":
-            text = text.replace(
-                "<base href='//www.coolmathgames.com/sites/default/files/public_games/53996/' />",
-                ""
-            )
         dest.write_text(text, encoding="utf-8")
     saved += 1
 
-print(f"Saved {saved} files to {out.resolve()}")
+for name, content in shell_files.items():
+    destination = out / name
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(content)
+    saved += 1
+
+print(f"Saved {saved} files to {out.resolve()} with the standalone game shell")
