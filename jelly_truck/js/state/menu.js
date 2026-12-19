@@ -528,7 +528,7 @@ window.JellyTruck.state.menu = {
 		this.menuBackBtn.fixedToCamera = true;
 		this.menuBackBtn.anchor.set(0.5, 0.5);
 
-		this.score_txt = this.game.add.text(400, 455, "Score total \n" + jt.GetTotalScore(), {
+		this.score_txt = this.game.add.text(400, 455, "    Score total    \n    " + jt.GetTotalScore() + "    ", {
 			font: "20px king_cool_kc",
 			fill: "#ffffff",
 			align: "center"
@@ -537,7 +537,8 @@ window.JellyTruck.state.menu = {
 		this.score_txt.visible = true;
 		this.score_txt.anchor.set(0.5);
 
-		this.levelVersion = this.game.add.text(700, 430, "version : 1.0", style);
+		this.levelVersion = this.game.add.text(700, 430, "    version : 1.0    ", style);
+		this.levelVersion.x -= this.levelVersion.context.measureText("    ").width;
 		this.levelVersion.fixedToCamera = true;
 		this.level_selection.add(this.menuBackBtn);
 		this.level_selection.add(this.levelVersion);		
@@ -646,7 +647,7 @@ function LevelButton(game, level, x, y, lock, star) {
 		font: "22px king_cool_kc",
 		fill: "#ffffff"
 	};
-	this._level_text = game.add.text(x, y - 10, "level " + level, this.style);
+	this._level_text = game.add.text(x, y - 10, "    level " + level + "    ", this.style);
 	this._level_text.anchor.setTo(0.5, 0.5);
 	this._level_text.fixedToCamera = true;
 	this._level_group.add(this._level_text);
