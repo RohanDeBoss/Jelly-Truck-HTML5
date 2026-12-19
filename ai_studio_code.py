@@ -1,0 +1,34 @@
+import base64, json, pathlib, urllib.parse
+
+har_file = next(pathlib.Path(".").glob("*.har"))
+data = json.loads(har_file.read_text(encoding="utf-8"))
+
+prefix = "/sites/default/files/public_games/53996/"
+out = pathlib.Path("jelly_truck")
+
+saved = 0
+for entry in data["log"]["entries"]:
+    path = urllib.parse.urlparse(entry["request"]["url"]).path
+    content = entry["response"]["content"]
+    text = content.get("text")
+    if text is None:
+        continue
+
+    if path == "/0-jelly-truck/play":
+        dest = out / "index.html"
+    elif prefix in path:
+        rel = urllib.parse.unquote(path.split(prefix, 1)[1]).lstrip("/")
+        if not rel or rel.endswith("/"):
+            continue
+        dest = out / rel
+    else:
+        continue
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if content.get("encoding") == "base64":
+        dest.write_bytes(base64.b64decode(text))
+    else:
+        dest.write_text(text, encoding="utf-8")
+    saved += 1
+
+print(f"Saved {saved} files to {out.resolve()}")
